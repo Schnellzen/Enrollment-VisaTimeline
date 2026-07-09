@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Enrollment & Visa Dossier — M. Abdul Hakam — Chulalongkorn D.Eng.</title>
+<style>
+  :root{
+    --navy:#152238;
+    --navy-2:#1f3352;
+    --parchment:#efe8d6;
+    --parchment-2:#e5dcc4;
+    --brass:#a9823f;
+    --brass-light:#c9a869;
+    --crimson:#8c2b3a;
+    --crimson-light:#b8515f;
+    --ink:#2a2620;
+    --ink-soft:#5a5346;
+    --paper:#faf7ef;
+    --line:#c9bfa4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    line-height:1.5;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:48px 28px 96px;}
+
+  /* HEADER — dossier cover */
+  header.cover{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:var(--parchment);
+    border-radius:6px;
+    padding:40px 36px 32px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 12px 30px -14px rgba(21,34,56,0.55);
+  }
+  header.cover::before{
+    content:"";
+    position:absolute;
+    top:-60px; right:-60px;
+    width:220px; height:220px;
+    border:1px dashed rgba(201,168,105,0.35);
+    border-radius:50%;
+  }
+  header.cover::after{
+    content:"";
+    position:absolute;
+    top:-30px; right:-30px;
+    width:160px; height:160px;
+    border:1px dashed rgba(201,168,105,0.25);
+    border-radius:50%;
+  }
+  .eyebrow{
+    font-family:"SF Mono","Courier New",monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:11.5px;
+    color:var(--brass-light);
+    margin:0 0 14px;
+  }
+  h1.title{
+    font-size:34px;
+    margin:0 0 6px;
+    font-weight:600;
+    letter-spacing:.01em;
+    max-width:560px;
+  }
+  .subtitle{
+    color:#cfd6e2;
+    font-size:15.5px;
+    margin:0 0 26px;
+    max-width:540px;
+  }
+  .cover-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-top:18px;
+    border-top:1px solid rgba(201,168,105,0.3);
+    padding-top:18px;
+  }
+  .cover-field .k{
+    font-family:"SF Mono","Courier New",monospace;
+    font-size:10px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--brass-light);
+    margin-bottom:4px;
+  }
+  .cover-field .v{font-size:14.5px;color:var(--parchment);}
+
+  /* LEGEND */
+  .legend{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    margin:26px 0 6px;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .legend span.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;position:relative;top:-1px;}
+  .dot.enroll{background:var(--navy-2);}
+  .dot.visa{background:var(--crimson);}
+  .dot.doc{background:var(--brass);}
+
+  /* SECTION LABEL */
+  .section-label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:52px 0 18px;
+  }
+  .section-label .num{
+    font-family:"SF Mono","Courier New",monospace;
+    font-size:12px;
+    color:var(--paper);
+    background:var(--navy);
+    width:26px;height:26px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .section-label h2{
+    font-size:19px;
+    margin:0;
+    letter-spacing:.01em;
+    color:var(--navy);
+  }
+  .section-label .rule{flex:1;height:1px;background:var(--line);}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding-left:34px;}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:9px; top:6px; bottom:6px;
+    width:1.5px;
+    background:repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 11px);
+  }
+  .item{
+    position:relative;
+    margin-bottom:22px;
+    background:var(--parchment);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:16px 18px 15px;
+  }
+  .item::before{ /* stamp dot */
+    content:"";
+    position:absolute;
+    left:-30px; top:20px;
+    width:11px;height:11px;
+    border-radius:50%;
+    border:2px solid var(--paper);
+    box-shadow:0 0 0 1.5px var(--navy-2);
+    background:var(--navy-2);
+  }
+  .item.visa::before{box-shadow:0 0 0 1.5px var(--crimson); background:var(--crimson);}
+  .item.critical{border-color:var(--crimson-light); background:#f4e6e2;}
+  .item.critical::before{box-shadow:0 0 0 1.5px var(--crimson); background:var(--crimson);}
+
+  .item .date{
+    font-family:"SF Mono","Courier New",monospace;
+    font-size:12px;
+    letter-spacing:.03em;
+    color:var(--brass);
+    text-transform:uppercase;
+    font-weight:700;
+    margin-bottom:5px;
+  }
+  .item.critical .date{color:var(--crimson);}
+  .item h3{
+    margin:0 0 6px;
+    font-size:16.5px;
+    color:var(--navy);
+    font-weight:600;
+  }
+  .item.critical h3{color:var(--crimson);}
+  .item p{margin:0 0 6px; font-size:14.5px; color:var(--ink);}
+  .item p:last-child{margin-bottom:0;}
+  .item .tag{
+    display:inline-block;
+    font-family:"SF Mono","Courier New",monospace;
+    font-size:9.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:2px 7px;
+    border-radius:3px;
+    background:var(--navy);
+    color:var(--parchment);
+    margin-bottom:8px;
+  }
+  .item.visa .tag{background:var(--crimson);}
+  .item.critical .tag{background:var(--crimson);}
+  .item ul{margin:8px 0 0 0; padding-left:18px; font-size:14px;}
+  .item li{margin-bottom:3px;}
+  .link{color:var(--navy-2); text-decoration:underline; text-decoration-color:var(--line);}
+  .item.visa .link, .item.critical .link{color:var(--crimson); text-decoration-color:var(--crimson-light);}
+
+  /* DOC CHECKLIST TABLE */
+  table.doclist{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--parchment);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+    font-size:13.5px;
+  }
+  table.doclist th{
+    background:var(--navy);
+    color:var(--parchment);
+    text-align:left;
+    padding:10px 12px;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:.02em;
+  }
+  table.doclist td{
+    padding:10px 12px;
+    border-top:1px solid var(--line);
+    vertical-align:top;
+  }
+  table.doclist tr:nth-child(even) td{background:var(--parchment-2);}
+
+  .callout{
+    background:#f4e6e2;
+    border:1px solid var(--crimson-light);
+    border-left:4px solid var(--crimson);
+    border-radius:3px;
+    padding:14px 16px;
+    font-size:14px;
+    margin:16px 0;
+  }
+  .callout .lbl{
+    font-family:"SF Mono","Courier New",monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--crimson);
+    font-weight:700;
+    margin-bottom:5px;
+  }
+
+  .checkbox-list{list-style:none;padding:0;margin:0;}
+  .checkbox-list li{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:14.5px; margin-bottom:9px;
+    padding:10px 12px;
+    background:var(--parchment);
+    border:1px solid var(--line);
+    border-radius:4px;
+  }
+  .checkbox-list .box{
+    width:15px;height:15px;flex-shrink:0;margin-top:2px;
+    border:1.5px solid var(--navy-2);border-radius:3px;
+  }
+
+  footer{
+    margin-top:60px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-size:12px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  @media (max-width:600px){
+    .cover-grid{grid-template-columns:1fr 1fr;}
+    h1.title{font-size:27px;}
+    .timeline{padding-left:26px;}
+    .item::before{left:-22px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <p class="eyebrow">Dossier · Prepared from official Chulalongkorn University correspondence</p>
+    <h1 class="title">Enrollment &amp; Visa Timeline</h1>
+    <p class="subtitle">Doctor of Engineering in Chemical Engineering, Faculty of Engineering — First Semester, Academic Year 2026 (Cohort 1)</p>
+    <div class="cover-grid">
+      <div class="cover-field"><div class="k">Candidate</div><div class="v">Mr. Muhamad Abdul Hakam</div></div>
+      <div class="cover-field"><div class="k">Nationality</div><div class="v">Indonesian</div></div>
+      <div class="cover-field"><div class="k">Passport No.</div><div class="v">X8546049</div></div>
+      <div class="cover-field"><div class="k">Program period</div><div class="v">Aug 2026 – Apr 2029</div></div>
+      <div class="cover-field"><div class="k">Admission letter no.</div><div class="v">64/E/08385</div></div>
+      <div class="cover-field"><div class="k">Term opens</div><div class="v">3 Aug 2026</div></div>
+    </div>
+  </header>
+
+  <div class="legend">
+    <div><span class="dot enroll"></span>Registrar / enrollment step</div>
+    <div><span class="dot visa"></span>Visa &amp; immigration step</div>
+    <div><span class="dot doc"></span>Document requirement</div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section-label"><div class="num">1</div><h2>Status check — where you already stand</h2><div class="rule"></div></div>
+
+  <div class="timeline">
+    <div class="item">
+      <div class="date">Issued 12 June 2026</div>
+      <h3>Certificate of Admission &amp; visa-support letter received</h3>
+      <p>Chulalongkorn's Office of International Affairs and Global Network (OIA) has already issued your Certificate of Admission (Ph.D. level, Chemical Engineering) and a formal letter to the Royal Thai Embassy, Jakarta, supporting your Non-Immigrant "ED PLUS" entry visa application. Admission itself is settled — nothing further to prove eligibility.</p>
+    </div>
+    <div class="item">
+      <div class="date">Announced 22 June 2026</div>
+      <h3>Chula LINK scholarship cohort announced</h3>
+      <p>A "Muhammad Abdul Hakam" appears on the Faculty of Engineering list of Chula LINK scholarship recipients (Cohort 1, FY2026) in the University's 22 June announcement. If this is you, confirm with the scholarship office whether any separate acceptance or reporting step is required before/alongside enrollment — this dossier does not cover scholarship-specific paperwork.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-label"><div class="num">2</div><h2>Phase one — online first-entry enrollment</h2><div class="rule"></div></div>
+
+  <div class="timeline">
+    <div class="item">
+      <span class="tag">Registrar</span>
+      <div class="date">From 3 July 2026</div>
+      <h3>Student ID number &amp; enrollment manual published</h3>
+      <p>Office of the Registrar posts your student ID number and the full enrollment document guide at <span class="link">www.reg.chula.ac.th/en/student/newstudents</span>.</p>
+      <ul>
+        <li>Download the <strong>CU NEX</strong> app (App Store / Play Store) — used for the student ID card, tuition payment, and all schedule notifications going forward.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <span class="tag">Registrar</span>
+      <div class="date">3 – 13 July 2026</div>
+      <h3>Request CUNET password &amp; complete online first-entry registration</h3>
+      <p>Get your CUNET password at <span class="link">www.it.chula.ac.th</span>, then log in to <span class="link">https://adm.reg.chula.ac.th/login</span> with your student ID + CUNET password.</p>
+      <ul>
+        <li>Upload all enrollment documents (see document checklist below) as separate files, each in <strong>.jpg, .png, or .pdf</strong> — file names can be anything.</li>
+        <li>Upload a formal photo: white background, 176×204 px, taken within the last 6 months.</li>
+        <li>Complete "New Student Survey" (CR19) and "Student Profile" (CR20).</li>
+        <li><strong>Confirm/submit each section in the system once done</strong> — an unconfirmed upload doesn't count.</li>
+      </ul>
+    </div>
+
+    <div class="item critical">
+      <span class="tag">Document deadline</span>
+      <div class="date">Hard deadline: 13 August 2026</div>
+      <h3>Official academic document with graduation date must be uploaded</h3>
+      <p>If your degree/transcript wasn't finalized at first upload, you may submit an unofficial version and postpone submission — but the <strong>official document showing your graduation date</strong> must be uploaded by this date. Missing it, or submitting something non-compliant, means you are considered to have failed to meet requirements and <strong>may be dismissed</strong> from the University.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-label"><div class="num">3</div><h2>Phase two — course registration (3 rounds) &amp; tuition</h2><div class="rule"></div></div>
+
+  <div class="timeline">
+    <div class="item">
+      <span class="tag">Registrar</span>
+      <div class="date">7 – 13 July 2026</div>
+      <h3>Registration Round 1</h3>
+      <p>Log in at <span class="link">www.reg.chula.ac.th</span> to request registration for First Semester, AY2026, Round 1.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag">Payment</span>
+      <div class="date">7 July – 16 August 2026 (until 23:00)</div>
+      <h3>Tuition fee payment window</h3>
+      <p>Pay via the CU NEX app. Details on payment methods are inside the app; CU NEX Call Center: <strong>02-008-6556</strong>. Students who have requested registration in Rounds 1–3 are considered to have "done their duty" and won't be charged the late-registration fine, regardless of exact payment date within this window.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag">Registrar</span>
+      <div class="date">16 July, 12:00 → 20 July, 23:59</div>
+      <h3>Check Round 1 result &amp; request Round 2</h3>
+      <p>Both actions happen in the same window at <span class="link">www.reg.chula.ac.th</span>.</p>
+    </div>
+
+    <div class="item critical">
+      <span class="tag">Document check</span>
+      <div class="date">From 23 July 2026</div>
+      <h3>Photo &amp; passport verification result released</h3>
+      <p>The online enrollment system will show a pass/fail result for <strong>only two items</strong>: your photo and your passport upload. If either is rejected, re-upload the corrected file immediately — <strong>you do not need to reconfirm submission</strong> for this specific fix. Problems with any other document will be raised later, directly, by the Office of the Registrar.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag">Registrar</span>
+      <div class="date">24 July, 12:00 → 29 July, 23:59</div>
+      <h3>Check Round 2 result &amp; request Round 3</h3>
+      <p>Same portal, same pattern as Round 1→2.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag">Registrar</span>
+      <div class="date">From 25 July 2026</div>
+      <h3>Student ID card becomes requestable</h3>
+      <p>Once your photo and passport are verified <em>and</em> your CU NEX profile information is complete, request the physical student ID card inside the CU NEX app. The system needs 2 working days to forward your verified documents to CU NEX before the request will go through. Track delivery status in-app or via Call Center 02-008-6556.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag">Registrar</span>
+      <div class="date">31 July, 15:00 → 2 August, 23:59</div>
+      <h3>Check Round 3 (final) registration result</h3>
+      <p>Last of the three registration-result windows before term start.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-label"><div class="num">4</div><h2>Phase three — term start &amp; settle-in</h2><div class="rule"></div></div>
+
+  <div class="timeline">
+    <div class="item critical">
+      <span class="tag">Term start</span>
+      <div class="date">3 August 2026</div>
+      <h3>First day of classes, First Semester AY2026</h3>
+      <p>Everything above should be complete before this date to avoid the late fine described next.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag">Registrar</span>
+      <div class="date">3 August, 00:01 → 14 August, 20:00</div>
+      <h3>Late registration window (adding/changing sections/dropping)</h3>
+      <p>If you still need to register late in this window, check the add-drop timetable on the registrar site first. Students who register late within <strong>3–14 August</strong> must pay a late-registration fine per the University's announced schedule. If a student does not enroll at all within the specified period, it is treated as having <strong>renounced study rights</strong> at Chulalongkorn.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag">Registrar</span>
+      <div class="date">Shortly after term start (1st check)</div>
+      <h3>Verify your name on each course roster — CR52, 1st check</h3>
+      <p>Confirm you appear on the enrolled-student list for every course, as seen by the instructor.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag">Registrar</span>
+      <div class="date">20 – 28 August 2026</div>
+      <h3>Verify your name on each course roster — CR52, 2nd check</h3>
+      <p>Second and final roster confirmation window.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag">Registrar</span>
+      <div class="date">11 September 2026 (23:59)</div>
+      <h3>Last day to drop courses</h3>
+      <p>Final deadline for dropping a course this semester.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section-label"><div class="num">5</div><h2>Parallel track — visa &amp; immigration</h2><div class="rule"></div></div>
+
+  <div class="timeline">
+    <div class="item visa">
+      <span class="tag">Visa</span>
+      <div class="date">Already in hand</div>
+      <h3>Use the 12 June 2026 embassy letter to apply for entry</h3>
+      <p>The OIA letter (No. 64/E/08385) supports a <strong>Non-Immigrant "ED PLUS"</strong> visa application at the Royal Thai Embassy in Jakarta. For a letter submitted at an embassy/consulate abroad, the cover letter is valid for <strong>90 days</strong> from issue — so plan your embassy visit comfortably before ~10 September 2026 if you're relying on this specific letter; if it lapses, OIA can issue a fresh one.</p>
+    </div>
+
+    <div class="item visa">
+      <span class="tag">Visa</span>
+      <div class="date">Upon arrival / once in Thailand</div>
+      <h3>Entry &amp; onward immigration formalities</h3>
+      <p>Once you enter Thailand on the ED PLUS visa, ordinary student immigration steps follow (90-day reporting, etc. — not detailed in the documents provided; confirm current requirements with OIA or your faculty coordinator directly).</p>
+    </div>
+
+    <div class="item visa">
+      <span class="tag">Visa</span>
+      <div class="date">45 days before your visa's expiry date</div>
+      <h3>Window to apply for visa extension opens</h3>
+      <p>Mark your visa's actual expiry date once you have it, then count back 45 days — that's your earliest application date for an extension.</p>
+      <ul>
+        <li><strong>VFS / E-Extension route:</strong> the OIA cover letter is valid for only <strong>30 days</strong> after issue — request it close to your actual filing date, not far in advance.</li>
+        <li><strong>In-person route</strong> (extension / type-changing / exemption / ED PLUS job-seeking / termination) at the Immigration Bureau: cover letter valid <strong>60 days</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="item visa">
+      <span class="tag">Visa</span>
+      <div class="date">If entering on a tourist visa / visa exemption</div>
+      <h3>Certificate of Admission (CoA) for opening a bank account</h3>
+      <p>If you enter Thailand without the ED PLUS visa and need a Certificate of Admission to open a bank account, ask your <strong>Faculty Coordinator</strong> to submit the request to OIA — <strong>through the Lesspaper system only</strong>. Once OIA receives the request with complete supporting documents, issuing the cover letter takes <strong>5–7 working days</strong>.</p>
+    </div>
+
+    <div class="item visa">
+      <span class="tag">Visa</span>
+      <div class="date">If a Police Clearance / criminal record check is specifically required</div>
+      <h3>Collect it yourself</h3>
+      <p>After fingerprinting, explicitly tell the officer you will personally collect the police clearance from the Criminal Records Division, Royal Thai Police — this avoids the document being misplaced and delaying your extension.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="section-label"><div class="num">6</div><h2>Document checklist for the online enrollment upload</h2><div class="rule"></div></div>
+
+  <table class="doclist">
+    <tr><th style="width:26%">Document</th><th>Requirement</th></tr>
+    <tr>
+      <td>Formal photo</td>
+      <td>White background, 176×204 px after scanning, taken within 6 months. Front-facing, neutral expression, no teeth showing, no headwear/dark glasses/accessories/shadows/border. Polite attire (collared shirt, no pattern) or Chulalongkorn graduation gown — <em>not</em> another institution's gown or an undergrad uniform. <em>.jpg or .png only.</em></td>
+    </tr>
+    <tr>
+      <td>Identity document</td>
+      <td>As a foreign student: <strong>passport</strong> — photo page with personal information and your handwritten signature visible.</td>
+    </tr>
+    <tr>
+      <td>Academic document (Indonesia falls under "Other countries")</td>
+      <td>Degree certificate (diploma) <strong>and</strong>, if available, transcript with graduation date — both in English <em>and</em> the original language. If an English version isn't ready, you may postpone and upload by <strong>13 Aug 2026</strong>. If you hold files in another verifiable format (e.g. .opencert), upload those too.</td>
+    </tr>
+    <tr>
+      <td>Letter of Consent to Disclose Information to Chulalongkorn University</td>
+      <td>Download from www.reg.chula.ac.th ("Students" → "New Students/Enrollment"), fill in completely. <em>Note: this is not the same as a Letter of Acceptance.</em></td>
+    </tr>
+    <tr>
+      <td>Certificate of title/name/last-name change, or marriage certificate</td>
+      <td>Only needed if your current name differs from the name on your academic document or on the successful-candidates list.</td>
+    </tr>
+    <tr>
+      <td>New Student Survey (CR19) &amp; Student Profile (CR20)</td>
+      <td>Filled and submitted directly in the online system, not uploaded as a file.</td>
+    </tr>
+  </table>
+
+  <div class="callout">
+    <div class="lbl">Note on the graduate multi-program rule</div>
+    Successful graduate candidates admitted to <strong>more than one</strong> program were required to email <strong>webreg@chula.ac.th</strong> by 19 June 2026 declaring their choice. That date has passed. Your Certificate of Admission names a single program (Chemical Engineering), so this rule shouldn't apply to you — but flag it with the department if you were, in fact, admitted anywhere else.
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="section-label"><div class="num">7</div><h2>Quick-reference contacts</h2><div class="rule"></div></div>
+
+  <table class="doclist">
+    <tr><th style="width:34%">For</th><th>Contact</th></tr>
+    <tr><td>Enrollment documents / admission section</td><td>regadmis@chula.ac.th · 02-218-0297, 02-218-0295, or 02-218-0006</td></tr>
+    <tr><td>CUNET password</td><td>www.it.chula.ac.th</td></tr>
+    <tr><td>CU NEX app / tuition payment / ID card status</td><td>Call Center 02-008-6556</td></tr>
+    <tr><td>Multi-program selection (if applicable)</td><td>webreg@chula.ac.th</td></tr>
+    <tr><td>Visa, extensions, Certificate of Admission (via Faculty Coordinator)</td><td>Office of International Affairs and Global Network · Tel 662-218-3127 · Fax 662-216-1299 · visa_oia@chula.ac.th</td></tr>
+    <tr><td>Program-specific / academic questions</td><td>chem.eng.chula.ac.th — Chemical Engineering department</td></tr>
+    <tr><td>Registration schedule &amp; manuals (general)</td><td>www.reg.chula.ac.th</td></tr>
+  </table>
+
+  <!-- SECTION 8 -->
+  <div class="section-label"><div class="num">8</div><h2>Master action checklist</h2><div class="rule"></div></div>
+
+  <ul class="checkbox-list">
+    <li><span class="box"></span>Confirm actual visa/passport expiry date once ED PLUS visa is issued, to compute the 45-day extension window later.</li>
+    <li><span class="box"></span>Download CU NEX app (from 3 July).</li>
+    <li><span class="box"></span>Get CUNET password (3–13 July).</li>
+    <li><span class="box"></span>Prepare all documents in the checklist above, scanned separately as .jpg/.png/.pdf.</li>
+    <li><span class="box"></span>Complete online first-entry enrollment: upload documents + photo, submit CR19 &amp; CR20, confirm submission (by 13 July).</li>
+    <li><span class="box"></span>Request Registration Round 1 (7–13 July).</li>
+    <li><span class="box"></span>Begin tuition payment any time in the 7 July–16 Aug window.</li>
+    <li><span class="box"></span>Check Round 1 result / request Round 2 (16–20 July).</li>
+    <li><span class="box"></span>Check photo &amp; passport verification result; re-upload if rejected (from 23 July).</li>
+    <li><span class="box"></span>Check Round 2 result / request Round 3 (24–29 July).</li>
+    <li><span class="box"></span>Request student ID card in CU NEX once eligible (from 25 July).</li>
+    <li><span class="box"></span>Check final Round 3 result (31 July–2 Aug).</li>
+    <li><span class="box"></span>Attend first day of classes (3 Aug).</li>
+    <li><span class="box"></span>If not done earlier, upload the <strong>official</strong> academic document with graduation date by 13 Aug — hard deadline.</li>
+    <li><span class="box"></span>Verify name on course rosters — both CR52 checks.</li>
+    <li><span class="box"></span>Confirm scholarship reporting steps with the scholarship office, if the Chula LINK listing is you.</li>
+    <li><span class="box"></span>Track visa extension timing against your actual visa expiry once known.</li>
+  </ul>
+
+  <footer>
+    <span>Compiled from: Chulalongkorn Announcement/Schedule for Successful Applicants (AY2026), OG.2G document list, visa &amp; admission letters (No. 64/E/08385), Chula LINK announcement.</span>
+    <span>Prepared 4 July 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
